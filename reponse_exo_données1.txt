@@ -1,3 +1,28 @@
 1- SELECT id,firs_name,last_name from Employee where id_team is null
 2- SELECT Employee.id, Employee.first_name, Employee.last_name from Employee left join Leave on leave.id_emplyee = Employee.id where leave.id is null
-3- 
+3- SELECT 
+    l.id AS leave_id,
+    l.start_date,
+    l.end_date,
+    e.first_name,
+    e.last_name,
+    t.name AS team_name
+FROM Leave l
+JOIN Employee e ON e.id = l.employee_id
+LEFT JOIN Team t ON t.id = e.team_id;
+4-SELECT contract_type, COUNT(*) AS total
+FROM Employee
+GROUP BY contract_type;
+5-SELECT COUNT(*) AS employees_on_leave
+FROM Leave
+WHERE CURRENT_DATE BETWEEN start_date AND end_date;
+6-SELECT 
+    e.id,
+    e.first_name,
+    e.last_name,
+    t.name AS team_name
+FROM Leave l
+JOIN Employee e ON e.id = l.employee_id
+LEFT JOIN Team t ON t.id = e.team_id
+WHERE CURRENT_DATE BETWEEN l.start_date AND l.end_date;
+
